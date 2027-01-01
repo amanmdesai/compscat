@@ -40,13 +40,14 @@ Plot showing the cross section versus energy (with error bars):
 
 | Initial Photon Energy | CompScat $\sigma$ (milibarn) | Madgraph $\sigma$ (milibarn)|
 | ----------------------| --------- | ------|
-|  50 MeV  | 15.585 $\pm$ 0.0495 |  15.57 $\pm$ 0.037  |
-| 100 MeV  |  8.783 $\pm$ 0.0361  |  8.799 $\pm$ 0.028   |
-| 200 MeV  |  4.857 $\pm$ 0.0255  |  4.87 $\pm$ 0.019    |
-| 300 MeV  |  3.414 $\pm$ 0.0205  |  3.43 $\pm$ 0.0081    |
-| 400 MeV  |  2.669 $\pm$ 0.0185  |  2.664 $\pm$ 0.0051    |
-| 500 MeV  |  2.194 $\pm$ 0.0161  |  2.203 $\pm$ 0.0044   |
+|  50 MeV  | 14.638 $\pm$ 0.046  |  14.558 $\pm$ 0.035  |
+| 100 MeV  |  8.174 $\pm$ 0.033  |  8.227 $\pm$ 0.026   |
+| 200 MeV  |  4.515 $\pm$ 0.024  |  4.553 $\pm$ 0.018   |
+| 300 MeV  |  3.197 $\pm$ 0.019  |  3.207 $\pm$ 0.0076  |
+| 400 MeV  |  2.499 $\pm$ 0.017  |  2.491 $\pm$ 0.0048  |
+| 500 MeV  |  2.068 $\pm$ 0.015  |  2.060 $\pm$ 0.0041  |
 
+Both use $\alpha = 1/137.036$. The MadGraph values were generated with $\alpha = 1/132.507$ and rescaled by $\alpha^2$.
 
 In the following, the initial photon energy is set to 0.1 GeV (electron is at rest).
 
@@ -151,6 +152,21 @@ else if you are using csv file, use:
 ```python
 PlotData.file("MC_compton.csv")
 ```
+
+## Detector effects
+
+Energy and angular resolution can be applied separately to the photon and the electron. The energy resolution is $\sigma_E/E = a/\sqrt{E} \oplus b \oplus c/E$, with $E$ the kinetic energy in GeV, and `theta` and `phi` are in radians. The values below are only an example.
+
+```python
+from compscat import Resolution
+
+photon = Resolution(a=0.03, b=0.01, c=0.001, theta=0.005, phi=0.005)
+electron = Resolution(a=0.05, b=0.02, theta=0.02, phi=0.02)
+
+SaveEvent(10000, w_max, E, photon=photon, electron=electron).to_root()
+```
+
+The output then holds the true values and the smeared ones, in columns ending in `_Reco`. To smear the arrays from `GENEvents` directly, use `smear_events(events, photon, electron)`.
 
 ## Tutorials
 
