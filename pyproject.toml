@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "compscat"
-version = "0.4.0"
+version = "1.0"
 description = "Monte Carlo Simulation of Compton Scattering"
 readme = "README.md"
 license = "MIT"
