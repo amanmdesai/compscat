@@ -1,5 +1,5 @@
 # CompScat
-[![License](https://img.shields.io/github/license/amanmdesai/compscat)](https://github.com/amanmdesai/compscat/blob/master/LICENSE.txt)
+[![License](https://img.shields.io/github/license/amanmdesai/compscat)](https://github.com/amanmdesai/compscat/blob/master/LICENSE)
 [![Python package](https://github.com/amanmdesai/compscat/actions/workflows/test.yaml/badge.svg?branch=master)](https://github.com/amanmdesai/compscat/actions/workflows/test.yaml)
 [![GH Pages](https://github.com/amanmdesai/compscat/actions/workflows/pages/pages-build-deployment/badge.svg?branch=master)](https://amanmdesai.github.io/compscat/)
 [![PyPI Package latest release](https://img.shields.io/pypi/v/compscat.svg)](https://pypi.python.org/pypi/compscat)
@@ -79,16 +79,36 @@ In the following, the initial photon energy is set to 0.1 GeV (electron is at re
 
 ## Installation
 
-Use:
+Requires Python 3.11 or newer.
+
 ```bash
-pip install compscat
+pip install compscat                                          # latest release
+pip install git+https://github.com/amanmdesai/compscat.git    # latest from GitHub
 ```
-or to install from the latest branch use:
+
+If your system Python is older, [uv](https://docs.astral.sh/uv/) downloads a suitable one for you:
+
+```bash
+uv venv --python 3.13
+source .venv/bin/activate
+uv pip install git+https://github.com/amanmdesai/compscat.git
+```
+
+With conda (includes ROOT, needed for the analysis):
 
 ```bash
 git clone https://github.com/amanmdesai/compscat.git
 cd compscat
-pip install .
+conda env create -f environment.yml
+conda activate compscat-binder
+```
+
+## Command line
+
+Generate 10000 events into `MC_compton.root`, for a photon energy given in MeV:
+
+```bash
+compscat --energy 100
 ```
 
 ## Run the generator!
@@ -100,7 +120,7 @@ To import the library use
 from compscat import CrossSection, SaveEvent,constants,PlotData
 ```
 
-and then set the energy of the incoming photon in MeV:
+and then set the energy of the incoming photon in GeV:
 
 ```python
 E = 0.1
@@ -122,7 +142,8 @@ else to save them in a csv file use:
 ```python
 SaveEvent(10000, w_max, E).to_csv()
 ```
-Finally the scripts below will plot the data and store it as pdf. If you have saved the events in a root format use:
+Pass `seed=...` to `SaveEvent` or `integrate_xsec` to get reproducible results.
+Finally the scripts below will plot the data and store it as png. If you have saved the events in a root format use:
 ```python
 PlotData.file("MC_compton.root")
 ```
@@ -131,13 +152,25 @@ else if you are using csv file, use:
 PlotData.file("MC_compton.csv")
 ```
 
-## Evaluate the Cross section
+## Tutorials
 
-See the notebook 'cross-section.ipynb'
+* [test-compscat.ipynb](notebooks/test-compscat.ipynb): generate events, check them against theory and save them.
+* [cross-section.ipynb](notebooks/cross-section.ipynb): the Klein-Nishina cross section, Monte Carlo integration and comparison with MadGraph.
+
+To run them:
+
+```bash
+git clone https://github.com/amanmdesai/compscat.git
+cd compscat
+python3 -m venv .venv
+source .venv/bin/activate
+pip install ".[tutorial]"
+jupyter lab notebooks
+```
 
 ## Exercises
 
-* Evaluate the cross section of compton scattering using the `CrossSection` module for different initial proton energies. Plot the same.
+* Evaluate the cross section of compton scattering using the `CrossSection` module for different initial photon energies. Plot the same.
 
 * Study the final states at different energies and plot them on the same plot.
 

@@ -3,42 +3,31 @@ Copyright (c) 2022-2023 Aman Desai. All rights reserved.
 
 """
 
-import random
+import numpy as np
 
 import compscat.constants
 
 
 class CrossSection:
-    def __init__(self, w):
+    """Klein-Nishina cross section for a photon of energy w (in electron masses)."""
+
+    def __init__(self, w: float):
         self.pi = compscat.constants.pi
         self.alpha = compscat.constants.alpha
         self.delta = compscat.constants.delta
         self.m = compscat.constants.m
         self.w = w
 
-    def dsigma(self, costh):
-        pre_fact = 1
-        sum_1 = 0
-        pre_fact *= self.pi * (self.alpha / self.m) ** 2
-        pre_fact *= 1 / (1 + self.w * (1 - costh)) ** 2
-        sum_1 += 1 / (1 + self.w * (1 - costh))
-        sum_1 += self.w * (1 - costh)
-        sum_1 += costh**2
-        return pre_fact * sum_1
+    def dsigma(self, costh: float | np.ndarray) -> float | np.ndarray:
+        """dsigma/dcos(theta) in GeV^-2."""
+        k = self.w * (1 - costh)
+        pre_fact = self.pi * (self.alpha / self.m) ** 2 / (1 + k) ** 2
+        return pre_fact * (1 / (1 + k) + k + costh**2)
 
-    def xsection(self, w_max):
-        costh = -1 + random.random() * self.delta
-        w_i = CrossSection(self.w).dsigma(costh) * self.delta
-        if w_max < w_i:
-            w_max = w_i
-        return w_i, w_max
-
-    def integrate_xsec(self, N=10000):
-        w_sum = 0
-        w_max = 0
-        w_square = 0
-        for _i in range(N):
-            w_i, w_max = CrossSection(self.w).xsection(w_max)
-            w_sum += w_i
-            w_square += w_i * w_i
-        return w_sum, w_square, w_max
+    def integrate_xsec(
+        self, N: int = 10000, seed: int | None = None
+    ) -> tuple[float, float, float]:
+        """Return the sum, sum of squares and maximum of N Monte Carlo weights."""
+        rng = np.random.default_rng(seed)
+        weights = self.dsigma(rng.uniform(-1, -1 + self.delta, N)) * self.delta
+        return weights.sum(), (weights**2).sum(), weights.max()

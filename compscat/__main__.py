@@ -5,10 +5,9 @@ Copyright (c) 2022-2023 Aman Desai. All rights reserved.
 
 import argparse
 
-from cross_section import CrossSection
-from save_events import SaveEvent
-
-import compscat
+import compscat.constants
+from compscat.cross_section import CrossSection
+from compscat.save_events import SaveEvent
 
 
 def main():
@@ -26,7 +25,7 @@ def main():
     arguments = parser.parse_args()
 
     if arguments.energy <= 0.1:
-        raise Exception("Energy Cannot be less than 1 MeV")
+        parser.error("energy must be greater than 0.1 MeV")
 
     E = arguments.energy * 1e-3
 

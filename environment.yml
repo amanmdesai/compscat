@@ -2,11 +2,12 @@ name: compscat-binder
 channels:
   - conda-forge
 dependencies:
+  - python>=3.11
   - root
-  - numpy
-  - uproot
-  - matplotlib
-  - pandas
+  - numpy>=2.0
+  - uproot>=5.6
+  - matplotlib>=3.9
+  - pandas>=2.2.2
+  - pip
   - pip:
-    - argparse
-    - compscat
+    - -e .
