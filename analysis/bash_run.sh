@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")"
 
-mkdir results
+mkdir -p results
 
 root -l -q -b analysis_compton.cc
 

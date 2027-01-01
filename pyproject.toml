@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "compscat"
+version = "0.4.0"
+description = "Monte Carlo Simulation of Compton Scattering"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Aman Desai", email = "amanmukeshdesai@gmail.com" }]
+maintainers = [{ name = "Aman Desai", email = "amanmukeshdesai@gmail.com" }]
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=2.0",
+    "uproot>=5.6",
+    "matplotlib>=3.9",
+    "pandas>=2.2.2",
+]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
+    "Topic :: Scientific/Engineering :: Physics",
+    "Operating System :: Unix",
+    "Operating System :: Microsoft :: Windows",
+    "Operating System :: MacOS",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=8", "coverage>=7"]
+tutorial = ["jupyterlab>=4"]
+
+[project.scripts]
+compscat = "compscat.__main__:main"
+
+[project.urls]
+Homepage = "https://github.com/amanmdesai/compscat"
+
+[tool.setuptools]
+packages = ["compscat"]
