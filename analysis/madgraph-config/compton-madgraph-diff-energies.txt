@@ -5,6 +5,7 @@ launch
 set analysis=OFF
 set lpp1 0
 set lpp2 0
+set aEWM1 137.035999
 set no_parton_cut
 set fixed_scale 100 # not really needed but i prefer to fix the scale for such computation
 set ptl 0.0
